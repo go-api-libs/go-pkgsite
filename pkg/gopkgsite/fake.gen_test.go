@@ -38,56 +38,56 @@ func TestFake_Unimplemented(t *testing.T) {
 	}
 
 	t.Run("GetImportedBy", func(t *testing.T) {
-		_, err := c.GetImportedBy(t.Context(), "sample", nil)
+		_, err := c.GetImportedBy(t.Context(), "sample", &GetImportedByParams{Module: "sample", Version: "sample", Limit: 1, Token: "sample", Filter: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetModule", func(t *testing.T) {
-		_, err := c.GetModule(t.Context(), "sample", nil)
+		_, err := c.GetModule(t.Context(), "sample", &GetModuleParams{Version: "sample", Licenses: true, Readme: true})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetPackage", func(t *testing.T) {
-		_, err := c.GetPackage(t.Context(), "sample", nil)
+		_, err := c.GetPackage(t.Context(), "sample", &GetPackageParams{Module: "sample", Version: "sample", Goos: "sample", Goarch: "sample", Doc: "sample", Examples: true, Imports: true, Licenses: true})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetPackages", func(t *testing.T) {
-		_, err := c.GetPackages(t.Context(), "sample", nil)
+		_, err := c.GetPackages(t.Context(), "sample", &GetPackagesParams{Version: "sample", Limit: 1, Token: "sample", Filter: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetSearch", func(t *testing.T) {
-		_, err := c.GetSearch(t.Context(), nil)
+		_, err := c.GetSearch(t.Context(), &GetSearchParams{Q: "sample", Symbol: "sample", Limit: 1, Token: "sample", Filter: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetSymbols", func(t *testing.T) {
-		_, err := c.GetSymbols(t.Context(), "sample", nil)
+		_, err := c.GetSymbols(t.Context(), "sample", &GetSymbolsParams{Module: "sample", Version: "sample", Goos: "sample", Goarch: "sample", Limit: 1, Token: "sample", Filter: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetVersions", func(t *testing.T) {
-		_, err := c.GetVersions(t.Context(), "sample", nil)
+		_, err := c.GetVersions(t.Context(), "sample", &GetVersionsParams{Limit: 1, Token: "sample", Filter: "sample", Pseudo: true})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetVulns", func(t *testing.T) {
-		_, err := c.GetVulns(t.Context(), "sample", nil)
+		_, err := c.GetVulns(t.Context(), "sample", &GetVulnsParams{Module: "sample", Version: "sample", Limit: 1, Token: "sample", Filter: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -152,50 +152,165 @@ func TestFake_Answered(t *testing.T) {
 	}
 
 	t.Run("GetImportedBy", func(t *testing.T) {
-		if _, err := c.GetImportedBy(t.Context(), "sample", nil); err != nil {
+		if _, err := c.GetImportedBy(t.Context(), "sample", &GetImportedByParams{Module: "sample", Version: "sample", Limit: 1, Token: "sample", Filter: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetModule", func(t *testing.T) {
-		if _, err := c.GetModule(t.Context(), "sample", nil); err != nil {
+		if _, err := c.GetModule(t.Context(), "sample", &GetModuleParams{Version: "sample", Licenses: true, Readme: true}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetPackage", func(t *testing.T) {
-		if _, err := c.GetPackage(t.Context(), "sample", nil); err != nil {
+		if _, err := c.GetPackage(t.Context(), "sample", &GetPackageParams{Module: "sample", Version: "sample", Goos: "sample", Goarch: "sample", Doc: "sample", Examples: true, Imports: true, Licenses: true}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetPackages", func(t *testing.T) {
-		if _, err := c.GetPackages(t.Context(), "sample", nil); err != nil {
+		if _, err := c.GetPackages(t.Context(), "sample", &GetPackagesParams{Version: "sample", Limit: 1, Token: "sample", Filter: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetSearch", func(t *testing.T) {
-		if _, err := c.GetSearch(t.Context(), nil); err != nil {
+		if _, err := c.GetSearch(t.Context(), &GetSearchParams{Q: "sample", Symbol: "sample", Limit: 1, Token: "sample", Filter: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetSymbols", func(t *testing.T) {
-		if _, err := c.GetSymbols(t.Context(), "sample", nil); err != nil {
+		if _, err := c.GetSymbols(t.Context(), "sample", &GetSymbolsParams{Module: "sample", Version: "sample", Goos: "sample", Goarch: "sample", Limit: 1, Token: "sample", Filter: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetVersions", func(t *testing.T) {
-		if _, err := c.GetVersions(t.Context(), "sample", nil); err != nil {
+		if _, err := c.GetVersions(t.Context(), "sample", &GetVersionsParams{Limit: 1, Token: "sample", Filter: "sample", Pseudo: true}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetVulns", func(t *testing.T) {
-		if _, err := c.GetVulns(t.Context(), "sample", nil); err != nil {
+		if _, err := c.GetVulns(t.Context(), "sample", &GetVulnsParams{Module: "sample", Version: "sample", Limit: 1, Token: "sample", Filter: "sample"}); err != nil {
 			t.Fatal(err)
+		}
+	})
+}
+
+// TestFake_BadRequest sends each parameter the server parses a value it cannot read, every other one valid: the
+// server must refuse the request before the fake is asked.
+func TestFake_BadRequest(t *testing.T) {
+	mux := http.NewServeMux()
+	RegisterService(UnimplementedService{}, mux, "/v1")
+
+	t.Run("GetImportedBy/limit", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/v1/imported-by/sample?limit=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetModule/licenses", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/v1/module/sample?licenses=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetModule/readme", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/v1/module/sample?readme=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetPackage/examples", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/v1/package/sample?examples=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetPackage/imports", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/v1/package/sample?imports=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetPackage/licenses", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/v1/package/sample?licenses=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetPackages/limit", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/v1/packages/sample?limit=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetSearch/limit", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/v1/search?limit=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetSymbols/limit", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/v1/symbols/sample?limit=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetVersions/limit", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/v1/versions/sample?limit=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetVersions/pseudo", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/v1/versions/sample?pseudo=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetVulns/limit", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/v1/vulns/sample?limit=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
 		}
 	})
 }
