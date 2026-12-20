@@ -318,7 +318,7 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 	}
 }
 
-// parseGetImportedByArgs reads the path and query parameters of GetImportedBy from req.
+// parseGetImportedByArgs reads the parameters of GetImportedBy from req.
 func parseGetImportedByArgs(req *http.Request) (path string, params GetImportedByParams, err error) {
 	path = req.PathValue("path")
 
@@ -351,7 +351,7 @@ func parseGetImportedByArgs(req *http.Request) (path string, params GetImportedB
 	return path, params, nil
 }
 
-// parseGetModuleArgs reads the path and query parameters of GetModule from req.
+// parseGetModuleArgs reads the parameters of GetModule from req.
 func parseGetModuleArgs(req *http.Request) (path string, params GetModuleParams, err error) {
 	path = req.PathValue("path")
 
@@ -381,7 +381,7 @@ func parseGetModuleArgs(req *http.Request) (path string, params GetModuleParams,
 	return path, params, nil
 }
 
-// parseGetPackageArgs reads the path and query parameters of GetPackage from req.
+// parseGetPackageArgs reads the parameters of GetPackage from req.
 func parseGetPackageArgs(req *http.Request) (path string, params GetPackageParams, err error) {
 	path = req.PathValue("path")
 
@@ -436,7 +436,7 @@ func parseGetPackageArgs(req *http.Request) (path string, params GetPackageParam
 	return path, params, nil
 }
 
-// parseGetPackagesArgs reads the path and query parameters of GetPackages from req.
+// parseGetPackagesArgs reads the parameters of GetPackages from req.
 func parseGetPackagesArgs(req *http.Request) (path string, params GetPackagesParams, err error) {
 	path = req.PathValue("path")
 
@@ -465,7 +465,7 @@ func parseGetPackagesArgs(req *http.Request) (path string, params GetPackagesPar
 	return path, params, nil
 }
 
-// parseGetSearchArgs reads the path and query parameters of GetSearch from req.
+// parseGetSearchArgs reads the parameters of GetSearch from req.
 func parseGetSearchArgs(req *http.Request) (params GetSearchParams, err error) {
 	query := req.URL.Query()
 
@@ -496,7 +496,7 @@ func parseGetSearchArgs(req *http.Request) (params GetSearchParams, err error) {
 	return params, nil
 }
 
-// parseGetSymbolsArgs reads the path and query parameters of GetSymbols from req.
+// parseGetSymbolsArgs reads the parameters of GetSymbols from req.
 func parseGetSymbolsArgs(req *http.Request) (path string, params GetSymbolsParams, err error) {
 	path = req.PathValue("path")
 
@@ -537,7 +537,7 @@ func parseGetSymbolsArgs(req *http.Request) (path string, params GetSymbolsParam
 	return path, params, nil
 }
 
-// parseGetVersionsArgs reads the path and query parameters of GetVersions from req.
+// parseGetVersionsArgs reads the parameters of GetVersions from req.
 func parseGetVersionsArgs(req *http.Request) (path string, params GetVersionsParams, err error) {
 	path = req.PathValue("path")
 
@@ -571,7 +571,7 @@ func parseGetVersionsArgs(req *http.Request) (path string, params GetVersionsPar
 	return path, params, nil
 }
 
-// parseGetVulnsArgs reads the path and query parameters of GetVulns from req.
+// parseGetVulnsArgs reads the parameters of GetVulns from req.
 func parseGetVulnsArgs(req *http.Request) (path string, params GetVulnsParams, err error) {
 	path = req.PathValue("path")
 
