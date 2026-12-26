@@ -5,6 +5,7 @@ import (
 	"strings"
 )
 
+// Error formats as the code and message, followed by the fixes the API suggests and the candidates for an ambiguous path.
 func (e *Error) Error() string {
 	b := &strings.Builder{}
 	fmt.Fprintf(b, "%d: %s", e.Code, e.Message)

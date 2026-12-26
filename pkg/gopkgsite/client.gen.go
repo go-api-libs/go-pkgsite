@@ -75,6 +75,8 @@ func NewClient(opts ...ClientOption) (*Client, error) {
 // Filtering is applied to the list of paths in the response.
 // Only paths that match the filter query parameter are returned.
 // Within a filter, the variable `path` is set to the import path.
+// The total in the response is -1 to indicate that the total number of results is unknown. This can occur if the
+// count of importers has not been calculated yet.
 //
 //	GET /imported-by/{path}
 func (c *Client) GetImportedBy(ctx context.Context, path string, params *GetImportedByParams) (*PackageImportedBy, error) {
@@ -230,7 +232,7 @@ func (c *Client) GetModule(ctx context.Context, path string, params *GetModulePa
 func (c *Client) GetPackage(ctx context.Context, path string, params *GetPackageParams) (*Package, error) {
 	u := c.baseURL.JoinPath("package", escapePathSegments(path))
 	if params != nil {
-		q := make(url.Values, 8)
+		q := make(url.Values, 9)
 
 		if params.Module != "" {
 			q["module"] = []string{params.Module}
@@ -262,6 +264,10 @@ func (c *Client) GetPackage(ctx context.Context, path string, params *GetPackage
 
 		if params.Licenses {
 			q["licenses"] = []string{strconv.FormatBool(params.Licenses)}
+		}
+
+		if params.ImportedByCounts {
+			q["imported-by-counts"] = []string{strconv.FormatBool(params.ImportedByCounts)}
 		}
 
 		u.RawQuery = q.Encode()

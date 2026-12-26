@@ -761,14 +761,15 @@ func TestClient_Params(t *testing.T) {
 		}
 
 		_, _ = c.GetPackage(t.Context(), "", &GetPackageParams{
-			Module:   "module",
-			Version:  "version",
-			Goos:     "goos",
-			Goarch:   "goarch",
-			Doc:      "doc",
-			Examples: true,
-			Imports:  true,
-			Licenses: true,
+			Module:           "module",
+			Version:          "version",
+			Goos:             "goos",
+			Goarch:           "goarch",
+			Doc:              "doc",
+			Examples:         true,
+			Imports:          true,
+			Licenses:         true,
+			ImportedByCounts: true,
 		})
 
 		if got == nil {
@@ -798,6 +799,9 @@ func TestClient_Params(t *testing.T) {
 		}
 		if v := got.URL.Query().Get("licenses"); v != "true" {
 			t.Errorf("query %s: got %q, want %q", "licenses", v, "true")
+		}
+		if v := got.URL.Query().Get("imported-by-counts"); v != "true" {
+			t.Errorf("query %s: got %q, want %q", "imported-by-counts", v, "true")
 		}
 	})
 	t.Run("GetPackages", func(t *testing.T) {
