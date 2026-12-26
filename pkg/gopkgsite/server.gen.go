@@ -433,6 +433,15 @@ func parseGetPackageArgs(req *http.Request) (path string, params GetPackageParam
 
 		params.Licenses = v
 	}
+
+	if s := query.Get("imported-by-counts"); s != "" {
+		v, err := strconv.ParseBool(s)
+		if err != nil {
+			return path, params, fmt.Errorf("invalid imported-by-counts: %w", err)
+		}
+
+		params.ImportedByCounts = v
+	}
 	return path, params, nil
 }
 

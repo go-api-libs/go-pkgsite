@@ -3,21 +3,66 @@
 
 [![OpenAPI](https://img.shields.io/badge/OpenAPI-3.0.3-blue)](./api/openapi.json) [![Go Reference](https://pkg.go.dev/badge/github.com/go-api-libs/go-pkgsite.svg)](https://pkg.go.dev/github.com/go-api-libs/go-pkgsite) ![Code Coverage](https://img.shields.io/badge/coverage-93%25-brightgreen) [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-As announced [on the blog](https://go.dev/blog/pkgsite-api), [pkg.go.dev](https://pkg.go.dev/) now has an official API.
+<h3 align="center">A Go client for the API of pkg.go.dev</h3>
 
-## API Issues
+As announced [on the blog](https://go.dev/blog/pkgsite-api), [pkg.go.dev](https://pkg.go.dev/) now has an official API. This is a client for it: it searches packages and symbols, and says of a module or package what its documentation, versions, licenses, importers and known vulnerabilities are.
 
-[The documentation](https://pkg.go.dev/v1beta/api) shows it's currently in beta. In fact, it has several issues:
+## Features
 
-The official OpenAPI spec is linked at [pkg.go.dev/v1beta/openapi.yaml](https://pkg.go.dev/v1beta/openapi.yaml) but is actually JSON. It is an invalid spec, e.g. missing path parameter definitions, unexported field in the spec (and therefore a reference to a non-existent schema `error`). At times it is quite repetitive. A cleaned up and improved version is available [here in this repo](./api/openapi.json).
+- **All eight calls** of version 1.2.0 of the API.
+- **Errors**: an error the API answers with is a `*gopkgsite.Error`, with the fixes it suggests and, for an ambiguous path,
+  the candidates.
+- **A fake for tests**: package `gopkgsitetest` starts a server that answers as your test says, and a client that calls it.
 
-Furthermore, for some routes, the documentation only provide example requests that fail (e.g. with error code 400 Bad Request).
+## Usage
 
-Nevertheless, with this library, you can already use the API as best as possible. :)
+To install the library, use the following command:
+
+```shell
+go get github.com/go-api-libs/go-pkgsite/pkg/gopkgsite
+```
+
+The API needs no key.
+
+### Example: Search for a Package
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+
+	"github.com/go-api-libs/go-pkgsite/pkg/gopkgsite"
+)
+
+func main() {
+	c, err := gopkgsite.NewClient()
+	if err != nil {
+		panic(err)
+	}
+
+	results, err := c.GetSearch(context.Background(), &gopkgsite.GetSearchParams{Q: "rate limiter", Limit: 10})
+	if err != nil {
+		panic(err)
+	}
+
+	for _, r := range results.Items {
+		fmt.Printf("%s %s: %s\n", r.PackagePath, r.Version, r.Synopsis)
+	}
+}
+```
+
+## The Specification
+
+The official OpenAPI spec is linked at [pkg.go.dev/v1/openapi.yaml](https://pkg.go.dev/v1/openapi.yaml) but is actually JSON. At times it is quite repetitive. A cleaned up version is available [here in this repo](./api/openapi.json).
+
+While the API was in beta, the spec was invalid, and for some routes [the documentation](https://pkg.go.dev/v1/api) only provided example requests that fail (e.g. with error code 400 Bad Request). The spec has been valid since.
 
 ## Additional Information
 
 - [**Go Reference**](https://pkg.go.dev/github.com/go-api-libs/go-pkgsite): API documentation.
+- [**Roadmap**](docs/roadmap.md): what is planned and not yet done.
 - [**OpenAPI Specification**](./api/openapi.json): The OpenAPI 3.0.3 specification.
 
 ## Contributing

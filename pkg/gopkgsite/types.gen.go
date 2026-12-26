@@ -68,6 +68,8 @@ type GetPackageParams struct {
 	Imports bool
 	// Whether to include licenses in the result.
 	Licenses bool
+	// Whether to include counts of packages and modules that are importers of this one.
+	ImportedByCounts bool
 }
 
 // GetPackagesParams holds the query parameters for GetPackages.
@@ -163,6 +165,13 @@ type Error struct {
 	Message string   `json:"message,omitzero"`
 }
 
+// The number of packages and modules importing some package.
+// A value is -1 if the count is unavailable, for example if it hasn't been calculated yet.
+type ImportedByCounts struct {
+	Modules  int `json:"modules,omitzero"`
+	Packages int `json:"packages,omitzero"`
+}
+
 // License defines a model
 type License struct {
 	Contents string   `json:"contents,omitzero"`
@@ -188,6 +197,10 @@ type Module struct {
 	Readme            Readme    `json:"readme,omitzero"`
 	RepoURL           string    `json:"repoUrl,omitzero"`
 	Version           string    `json:"version,omitzero"`
+	Deprecated        bool      `json:"deprecated,omitzero"`
+	DeprecationReason string    `json:"deprecationReason,omitzero"`
+	Retracted         bool      `json:"retracted,omitzero"`
+	RetractionReason  string    `json:"retractionReason,omitzero"`
 }
 
 // ModuleVersion defines a model
@@ -226,6 +239,9 @@ type Package struct {
 	Path              string   `json:"path,omitzero"`
 	Synopsis          string   `json:"synopsis,omitzero"`
 	Version           string   `json:"version,omitzero"`
+	// The number of packages and modules importing some package.
+	// A value is -1 if the count is unavailable, for example if it hasn't been calculated yet.
+	ImportedByCounts ImportedByCounts `json:"importedByCounts,omitzero"`
 }
 
 // PackageImportedBy defines a model
@@ -316,6 +332,9 @@ type SearchResult struct {
 	PackagePath string `json:"packagePath,omitzero"`
 	Synopsis    string `json:"synopsis,omitzero"`
 	Version     string `json:"version,omitzero"`
+	// The number of packages and modules importing some package.
+	// A value is -1 if the count is unavailable, for example if it hasn't been calculated yet.
+	ImportedByCounts ImportedByCounts `json:"importedByCounts,omitzero"`
 }
 
 // SearchResults defines a model

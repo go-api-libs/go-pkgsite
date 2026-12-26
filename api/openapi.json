@@ -8,7 +8,7 @@
       "url": "https://go.dev/s/discovery-feedback",
       "email": "golang-dev@googlegroups.com"
     },
-    "version": "v1.0.0"
+    "version": "v1.2.0"
   },
   "servers": [
     {
@@ -42,7 +42,7 @@
           "imported-by"
         ],
         "summary": "Paths of packages importing the package at {path},\nnot including packages in the same module",
-        "description": "Paths of packages importing the package at {path},\nnot including packages in the same module.\nFiltering is applied to the list of paths in the response.\nOnly paths that match the filter query parameter are returned.\nWithin a filter, the variable `path` is set to the import path.",
+        "description": "Paths of packages importing the package at {path},\nnot including packages in the same module.\nFiltering is applied to the list of paths in the response.\nOnly paths that match the filter query parameter are returned.\nWithin a filter, the variable `path` is set to the import path.\nThe total in the response is -1 to indicate that the total number of results is unknown. This can occur if the\ncount of importers has not been calculated yet.",
         "operationId": "GetImportedBy",
         "responses": {
           "200": {
@@ -114,6 +114,9 @@
         },
         {
           "$ref": "#/components/parameters/licenses"
+        },
+        {
+          "$ref": "#/components/parameters/importedByCounts"
         }
       ],
       "get": {
@@ -365,6 +368,18 @@
           "code"
         ]
       },
+      "ImportedByCounts": {
+        "description": "The number of packages and modules importing some package.\nA value is -1 if the count is unavailable, for example if it hasn't been calculated yet.",
+        "type": "object",
+        "properties": {
+          "modules": {
+            "type": "integer"
+          },
+          "packages": {
+            "type": "integer"
+          }
+        }
+      },
       "License": {
         "type": "object",
         "properties": {
@@ -429,6 +444,18 @@
           "version": {
             "type": "string",
             "example": "v0.15.0"
+          },
+          "deprecated": {
+            "type": "boolean"
+          },
+          "deprecationReason": {
+            "type": "string"
+          },
+          "retracted": {
+            "type": "boolean"
+          },
+          "retractionReason": {
+            "type": "string"
           }
         }
       },
@@ -535,6 +562,9 @@
           "version": {
             "type": "string",
             "example": "v0.15.0"
+          },
+          "importedByCounts": {
+            "$ref": "#/components/schemas/ImportedByCounts"
           }
         }
       },
@@ -741,6 +771,9 @@
           "version": {
             "type": "string",
             "example": "v0.2.2"
+          },
+          "importedByCounts": {
+            "$ref": "#/components/schemas/ImportedByCounts"
           }
         }
       },
@@ -936,6 +969,14 @@
         "description": "GOOS of documentation build context.",
         "schema": {
           "type": "string"
+        }
+      },
+      "importedByCounts": {
+        "name": "imported-by-counts",
+        "in": "query",
+        "description": "Whether to include counts of packages and modules that are importers of this one.",
+        "schema": {
+          "type": "boolean"
         }
       },
       "imports": {

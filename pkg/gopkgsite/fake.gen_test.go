@@ -53,7 +53,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("GetPackage", func(t *testing.T) {
-		_, err := c.GetPackage(t.Context(), "sample", &GetPackageParams{Module: "sample", Version: "sample", Goos: "sample", Goarch: "sample", Doc: "sample", Examples: true, Imports: true, Licenses: true})
+		_, err := c.GetPackage(t.Context(), "sample", &GetPackageParams{Module: "sample", Version: "sample", Goos: "sample", Goarch: "sample", Doc: "sample", Examples: true, Imports: true, Licenses: true, ImportedByCounts: true})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -165,7 +165,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("GetPackage", func(t *testing.T) {
-		if _, err := c.GetPackage(t.Context(), "sample", &GetPackageParams{Module: "sample", Version: "sample", Goos: "sample", Goarch: "sample", Doc: "sample", Examples: true, Imports: true, Licenses: true}); err != nil {
+		if _, err := c.GetPackage(t.Context(), "sample", &GetPackageParams{Module: "sample", Version: "sample", Goos: "sample", Goarch: "sample", Doc: "sample", Examples: true, Imports: true, Licenses: true, ImportedByCounts: true}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -255,6 +255,15 @@ func TestFake_BadRequest(t *testing.T) {
 	t.Run("GetPackage/licenses", func(t *testing.T) {
 		rec := httptest.NewRecorder()
 		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/v1/package/sample?licenses=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetPackage/imported-by-counts", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/v1/package/sample?imported-by-counts=x", nil))
 
 		if rec.Code != http.StatusBadRequest {
 			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
