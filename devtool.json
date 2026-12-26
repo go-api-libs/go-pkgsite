@@ -1,7 +1,7 @@
 {
 	"description": "Go client for the API of pkg.go.dev: search packages and symbols, and look up modules, versions, importers and vulnerabilities.",
-	"coverage": 93.9,
-	"devtoolVersion": "v0.0.0-20261226115944-83435e7a29d0",
+	"coverage": 93.8,
+	"devtoolVersion": "v0.0.0-20261226134506-410fef6e5e9c",
 	"kind": "apilib",
 	"reviewed": "2026-12-26T12:00:22Z",
 	"tools": {
