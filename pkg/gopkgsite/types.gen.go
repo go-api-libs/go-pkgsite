@@ -30,7 +30,7 @@ type GetImportedByParams struct {
 	// (Latest if empty).
 	Version string
 	// Max number of items to return.
-	Limit int
+	Limit *int
 	// Where to resume listing.
 	Token string
 	// Include only items matching the regular expression filter.
@@ -43,9 +43,9 @@ type GetModuleParams struct {
 	// (Latest if empty).
 	Version string
 	// Whether to include licenses in the result.
-	Licenses bool
+	Licenses *bool
 	// Whether to include the README in the result.
-	Readme bool
+	Readme *bool
 }
 
 // GetPackageParams holds the query parameters for GetPackage.
@@ -63,13 +63,13 @@ type GetPackageParams struct {
 	// If omitted, documentation is not returned.
 	Doc string
 	// Whether to include examples with the returned documentation.
-	Examples bool
+	Examples *bool
 	// Whether to include the packages that this one imports.
-	Imports bool
+	Imports *bool
 	// Whether to include licenses in the result.
-	Licenses bool
+	Licenses *bool
 	// Whether to include counts of packages and modules that are importers of this one.
-	ImportedByCounts bool
+	ImportedByCounts *bool
 }
 
 // GetPackagesParams holds the query parameters for GetPackages.
@@ -78,7 +78,7 @@ type GetPackagesParams struct {
 	// (Latest if empty).
 	Version string
 	// Max number of items to return.
-	Limit int
+	Limit *int
 	// Where to resume listing.
 	Token string
 	// Include only items matching the regular expression filter.
@@ -93,7 +93,7 @@ type GetSearchParams struct {
 	// The query further restricts the search to matching packages.
 	Symbol string
 	// Max number of items to return.
-	Limit int
+	Limit *int
 	// Where to resume listing.
 	Token string
 	// Include only items matching the regular expression filter.
@@ -112,7 +112,7 @@ type GetSymbolsParams struct {
 	// GOARCH of documentation build context.
 	Goarch string
 	// Max number of items to return.
-	Limit int
+	Limit *int
 	// Where to resume listing.
 	Token string
 	// Include only items matching the regular expression filter.
@@ -122,13 +122,13 @@ type GetSymbolsParams struct {
 // GetVersionsParams holds the query parameters for GetVersions.
 type GetVersionsParams struct {
 	// Max number of items to return.
-	Limit int
+	Limit *int
 	// Where to resume listing.
 	Token string
 	// Include only items matching the regular expression filter.
 	Filter string
 	// Whether to include pseudo-versions in the result.
-	Pseudo bool
+	Pseudo *bool
 }
 
 // GetVulnsParams holds the query parameters for GetVulns.
@@ -139,7 +139,7 @@ type GetVulnsParams struct {
 	// (Latest if empty).
 	Version string
 	// Max number of items to return.
-	Limit int
+	Limit *int
 	// Where to resume listing.
 	Token string
 	// Include only items matching the regular expression filter.

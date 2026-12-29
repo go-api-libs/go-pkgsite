@@ -338,7 +338,7 @@ func parseGetImportedByArgs(req *http.Request) (path string, params GetImportedB
 			return path, params, fmt.Errorf("invalid limit: %w", err)
 		}
 
-		params.Limit = v
+		params.Limit = new(v)
 	}
 
 	if s := query.Get("token"); s != "" {
@@ -367,7 +367,7 @@ func parseGetModuleArgs(req *http.Request) (path string, params GetModuleParams,
 			return path, params, fmt.Errorf("invalid licenses: %w", err)
 		}
 
-		params.Licenses = v
+		params.Licenses = new(v)
 	}
 
 	if s := query.Get("readme"); s != "" {
@@ -376,7 +376,7 @@ func parseGetModuleArgs(req *http.Request) (path string, params GetModuleParams,
 			return path, params, fmt.Errorf("invalid readme: %w", err)
 		}
 
-		params.Readme = v
+		params.Readme = new(v)
 	}
 	return path, params, nil
 }
@@ -413,7 +413,7 @@ func parseGetPackageArgs(req *http.Request) (path string, params GetPackageParam
 			return path, params, fmt.Errorf("invalid examples: %w", err)
 		}
 
-		params.Examples = v
+		params.Examples = new(v)
 	}
 
 	if s := query.Get("imports"); s != "" {
@@ -422,7 +422,7 @@ func parseGetPackageArgs(req *http.Request) (path string, params GetPackageParam
 			return path, params, fmt.Errorf("invalid imports: %w", err)
 		}
 
-		params.Imports = v
+		params.Imports = new(v)
 	}
 
 	if s := query.Get("licenses"); s != "" {
@@ -431,7 +431,7 @@ func parseGetPackageArgs(req *http.Request) (path string, params GetPackageParam
 			return path, params, fmt.Errorf("invalid licenses: %w", err)
 		}
 
-		params.Licenses = v
+		params.Licenses = new(v)
 	}
 
 	if s := query.Get("imported-by-counts"); s != "" {
@@ -440,7 +440,7 @@ func parseGetPackageArgs(req *http.Request) (path string, params GetPackageParam
 			return path, params, fmt.Errorf("invalid imported-by-counts: %w", err)
 		}
 
-		params.ImportedByCounts = v
+		params.ImportedByCounts = new(v)
 	}
 	return path, params, nil
 }
@@ -461,7 +461,7 @@ func parseGetPackagesArgs(req *http.Request) (path string, params GetPackagesPar
 			return path, params, fmt.Errorf("invalid limit: %w", err)
 		}
 
-		params.Limit = v
+		params.Limit = new(v)
 	}
 
 	if s := query.Get("token"); s != "" {
@@ -492,7 +492,7 @@ func parseGetSearchArgs(req *http.Request) (params GetSearchParams, err error) {
 			return params, fmt.Errorf("invalid limit: %w", err)
 		}
 
-		params.Limit = v
+		params.Limit = new(v)
 	}
 
 	if s := query.Get("token"); s != "" {
@@ -533,7 +533,7 @@ func parseGetSymbolsArgs(req *http.Request) (path string, params GetSymbolsParam
 			return path, params, fmt.Errorf("invalid limit: %w", err)
 		}
 
-		params.Limit = v
+		params.Limit = new(v)
 	}
 
 	if s := query.Get("token"); s != "" {
@@ -558,7 +558,7 @@ func parseGetVersionsArgs(req *http.Request) (path string, params GetVersionsPar
 			return path, params, fmt.Errorf("invalid limit: %w", err)
 		}
 
-		params.Limit = v
+		params.Limit = new(v)
 	}
 
 	if s := query.Get("token"); s != "" {
@@ -575,7 +575,7 @@ func parseGetVersionsArgs(req *http.Request) (path string, params GetVersionsPar
 			return path, params, fmt.Errorf("invalid pseudo: %w", err)
 		}
 
-		params.Pseudo = v
+		params.Pseudo = new(v)
 	}
 	return path, params, nil
 }
@@ -600,7 +600,7 @@ func parseGetVulnsArgs(req *http.Request) (path string, params GetVulnsParams, e
 			return path, params, fmt.Errorf("invalid limit: %w", err)
 		}
 
-		params.Limit = v
+		params.Limit = new(v)
 	}
 
 	if s := query.Get("token"); s != "" {

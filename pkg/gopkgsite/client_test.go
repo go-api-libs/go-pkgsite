@@ -56,7 +56,7 @@ func TestV1_2(t *testing.T) {
 		t.Parallel()
 
 		p, err := newClient(t, `{"path":"example.com/m","importedByCounts":{"packages":3,"modules":2}}`).
-			GetPackage(t.Context(), "example.com/m", &gopkgsite.GetPackageParams{ImportedByCounts: true})
+			GetPackage(t.Context(), "example.com/m", &gopkgsite.GetPackageParams{ImportedByCounts: new(true)})
 		if err != nil {
 			t.Fatal(err)
 		}

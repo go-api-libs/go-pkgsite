@@ -687,7 +687,7 @@ func TestClient_Params(t *testing.T) {
 		_, _ = c.GetImportedBy(t.Context(), "", &GetImportedByParams{
 			Module:  "module",
 			Version: "version",
-			Limit:   4,
+			Limit:   new(4),
 			Token:   "token",
 			Filter:  "filter",
 		})
@@ -728,8 +728,8 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.GetModule(t.Context(), "", &GetModuleParams{
 			Version:  "version",
-			Licenses: true,
-			Readme:   true,
+			Licenses: new(true),
+			Readme:   new(true),
 		})
 
 		if got == nil {
@@ -766,10 +766,10 @@ func TestClient_Params(t *testing.T) {
 			Goos:             "goos",
 			Goarch:           "goarch",
 			Doc:              "doc",
-			Examples:         true,
-			Imports:          true,
-			Licenses:         true,
-			ImportedByCounts: true,
+			Examples:         new(true),
+			Imports:          new(true),
+			Licenses:         new(true),
+			ImportedByCounts: new(true),
 		})
 
 		if got == nil {
@@ -820,7 +820,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.GetPackages(t.Context(), "", &GetPackagesParams{
 			Version: "version",
-			Limit:   3,
+			Limit:   new(3),
 			Token:   "token",
 			Filter:  "filter",
 		})
@@ -859,7 +859,7 @@ func TestClient_Params(t *testing.T) {
 		_, _ = c.GetSearch(t.Context(), &GetSearchParams{
 			Q:      "q",
 			Symbol: "symbol",
-			Limit:  4,
+			Limit:  new(4),
 			Token:  "token",
 			Filter: "filter",
 		})
@@ -903,7 +903,7 @@ func TestClient_Params(t *testing.T) {
 			Version: "version",
 			Goos:    "goos",
 			Goarch:  "goarch",
-			Limit:   6,
+			Limit:   new(6),
 			Token:   "token",
 			Filter:  "filter",
 		})
@@ -949,10 +949,10 @@ func TestClient_Params(t *testing.T) {
 		}
 
 		_, _ = c.GetVersions(t.Context(), "", &GetVersionsParams{
-			Limit:  2,
+			Limit:  new(2),
 			Token:  "token",
 			Filter: "filter",
-			Pseudo: true,
+			Pseudo: new(true),
 		})
 
 		if got == nil {
@@ -989,7 +989,7 @@ func TestClient_Params(t *testing.T) {
 		_, _ = c.GetVulns(t.Context(), "", &GetVulnsParams{
 			Module:  "module",
 			Version: "version",
-			Limit:   4,
+			Limit:   new(4),
 			Token:   "token",
 			Filter:  "filter",
 		})
@@ -1039,7 +1039,7 @@ func TestClient_Interactions(t *testing.T) {
 	}
 
 	if out, err := c.GetVersions(ctx, "golang.org/x/time", &GetVersionsParams{
-		Limit: 3,
+		Limit: new(3),
 	}); err != nil {
 		t.Fatalf("GetVersions: %v", err)
 	} else {
@@ -1067,7 +1067,7 @@ func TestClient_Interactions(t *testing.T) {
 	}
 
 	if out, err := c.GetImportedBy(ctx, "golang.org/x/time/rate", &GetImportedByParams{
-		Limit: 10,
+		Limit: new(10),
 	}); err != nil {
 		t.Fatalf("GetImportedBy: %v", err)
 	} else {
