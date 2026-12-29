@@ -24,7 +24,7 @@ func main() {
 		panic(err)
 	}
 
-	results, err := c.GetSearch(context.Background(), &gopkgsite.GetSearchParams{Q: "rate limiter", Limit: 10})
+	results, err := c.GetSearch(context.Background(), &gopkgsite.GetSearchParams{Q: "rate limiter", Limit: new(10)})
 	if err != nil {
 		panic(err)
 	}

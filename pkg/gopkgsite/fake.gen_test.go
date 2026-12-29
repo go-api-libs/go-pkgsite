@@ -39,56 +39,56 @@ func TestFake_Unimplemented(t *testing.T) {
 	}
 
 	t.Run("GetImportedBy", func(t *testing.T) {
-		_, err := c.GetImportedBy(t.Context(), "sample", &GetImportedByParams{Module: "sample", Version: "sample", Limit: 1, Token: "sample", Filter: "sample"})
+		_, err := c.GetImportedBy(t.Context(), "sample", &GetImportedByParams{Module: "sample", Version: "sample", Limit: new(1), Token: "sample", Filter: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetModule", func(t *testing.T) {
-		_, err := c.GetModule(t.Context(), "sample", &GetModuleParams{Version: "sample", Licenses: true, Readme: true})
+		_, err := c.GetModule(t.Context(), "sample", &GetModuleParams{Version: "sample", Licenses: new(true), Readme: new(true)})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetPackage", func(t *testing.T) {
-		_, err := c.GetPackage(t.Context(), "sample", &GetPackageParams{Module: "sample", Version: "sample", Goos: "sample", Goarch: "sample", Doc: "sample", Examples: true, Imports: true, Licenses: true, ImportedByCounts: true})
+		_, err := c.GetPackage(t.Context(), "sample", &GetPackageParams{Module: "sample", Version: "sample", Goos: "sample", Goarch: "sample", Doc: "sample", Examples: new(true), Imports: new(true), Licenses: new(true), ImportedByCounts: new(true)})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetPackages", func(t *testing.T) {
-		_, err := c.GetPackages(t.Context(), "sample", &GetPackagesParams{Version: "sample", Limit: 1, Token: "sample", Filter: "sample"})
+		_, err := c.GetPackages(t.Context(), "sample", &GetPackagesParams{Version: "sample", Limit: new(1), Token: "sample", Filter: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetSearch", func(t *testing.T) {
-		_, err := c.GetSearch(t.Context(), &GetSearchParams{Q: "sample", Symbol: "sample", Limit: 1, Token: "sample", Filter: "sample"})
+		_, err := c.GetSearch(t.Context(), &GetSearchParams{Q: "sample", Symbol: "sample", Limit: new(1), Token: "sample", Filter: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetSymbols", func(t *testing.T) {
-		_, err := c.GetSymbols(t.Context(), "sample", &GetSymbolsParams{Module: "sample", Version: "sample", Goos: "sample", Goarch: "sample", Limit: 1, Token: "sample", Filter: "sample"})
+		_, err := c.GetSymbols(t.Context(), "sample", &GetSymbolsParams{Module: "sample", Version: "sample", Goos: "sample", Goarch: "sample", Limit: new(1), Token: "sample", Filter: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetVersions", func(t *testing.T) {
-		_, err := c.GetVersions(t.Context(), "sample", &GetVersionsParams{Limit: 1, Token: "sample", Filter: "sample", Pseudo: true})
+		_, err := c.GetVersions(t.Context(), "sample", &GetVersionsParams{Limit: new(1), Token: "sample", Filter: "sample", Pseudo: new(true)})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetVulns", func(t *testing.T) {
-		_, err := c.GetVulns(t.Context(), "sample", &GetVulnsParams{Module: "sample", Version: "sample", Limit: 1, Token: "sample", Filter: "sample"})
+		_, err := c.GetVulns(t.Context(), "sample", &GetVulnsParams{Module: "sample", Version: "sample", Limit: new(1), Token: "sample", Filter: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -153,49 +153,49 @@ func TestFake_Answered(t *testing.T) {
 	}
 
 	t.Run("GetImportedBy", func(t *testing.T) {
-		if _, err := c.GetImportedBy(t.Context(), "sample", &GetImportedByParams{Module: "sample", Version: "sample", Limit: 1, Token: "sample", Filter: "sample"}); err != nil {
+		if _, err := c.GetImportedBy(t.Context(), "sample", &GetImportedByParams{Module: "sample", Version: "sample", Limit: new(1), Token: "sample", Filter: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetModule", func(t *testing.T) {
-		if _, err := c.GetModule(t.Context(), "sample", &GetModuleParams{Version: "sample", Licenses: true, Readme: true}); err != nil {
+		if _, err := c.GetModule(t.Context(), "sample", &GetModuleParams{Version: "sample", Licenses: new(true), Readme: new(true)}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetPackage", func(t *testing.T) {
-		if _, err := c.GetPackage(t.Context(), "sample", &GetPackageParams{Module: "sample", Version: "sample", Goos: "sample", Goarch: "sample", Doc: "sample", Examples: true, Imports: true, Licenses: true, ImportedByCounts: true}); err != nil {
+		if _, err := c.GetPackage(t.Context(), "sample", &GetPackageParams{Module: "sample", Version: "sample", Goos: "sample", Goarch: "sample", Doc: "sample", Examples: new(true), Imports: new(true), Licenses: new(true), ImportedByCounts: new(true)}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetPackages", func(t *testing.T) {
-		if _, err := c.GetPackages(t.Context(), "sample", &GetPackagesParams{Version: "sample", Limit: 1, Token: "sample", Filter: "sample"}); err != nil {
+		if _, err := c.GetPackages(t.Context(), "sample", &GetPackagesParams{Version: "sample", Limit: new(1), Token: "sample", Filter: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetSearch", func(t *testing.T) {
-		if _, err := c.GetSearch(t.Context(), &GetSearchParams{Q: "sample", Symbol: "sample", Limit: 1, Token: "sample", Filter: "sample"}); err != nil {
+		if _, err := c.GetSearch(t.Context(), &GetSearchParams{Q: "sample", Symbol: "sample", Limit: new(1), Token: "sample", Filter: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetSymbols", func(t *testing.T) {
-		if _, err := c.GetSymbols(t.Context(), "sample", &GetSymbolsParams{Module: "sample", Version: "sample", Goos: "sample", Goarch: "sample", Limit: 1, Token: "sample", Filter: "sample"}); err != nil {
+		if _, err := c.GetSymbols(t.Context(), "sample", &GetSymbolsParams{Module: "sample", Version: "sample", Goos: "sample", Goarch: "sample", Limit: new(1), Token: "sample", Filter: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetVersions", func(t *testing.T) {
-		if _, err := c.GetVersions(t.Context(), "sample", &GetVersionsParams{Limit: 1, Token: "sample", Filter: "sample", Pseudo: true}); err != nil {
+		if _, err := c.GetVersions(t.Context(), "sample", &GetVersionsParams{Limit: new(1), Token: "sample", Filter: "sample", Pseudo: new(true)}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetVulns", func(t *testing.T) {
-		if _, err := c.GetVulns(t.Context(), "sample", &GetVulnsParams{Module: "sample", Version: "sample", Limit: 1, Token: "sample", Filter: "sample"}); err != nil {
+		if _, err := c.GetVulns(t.Context(), "sample", &GetVulnsParams{Module: "sample", Version: "sample", Limit: new(1), Token: "sample", Filter: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})

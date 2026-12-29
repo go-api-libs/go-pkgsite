@@ -92,8 +92,8 @@ func (c *Client) GetImportedBy(ctx context.Context, path string, params *GetImpo
 			q["version"] = []string{params.Version}
 		}
 
-		if params.Limit != 0 {
-			q["limit"] = []string{strconv.Itoa(params.Limit)}
+		if params.Limit != nil {
+			q["limit"] = []string{strconv.Itoa(*params.Limit)}
 		}
 
 		if params.Token != "" {
@@ -167,12 +167,12 @@ func (c *Client) GetModule(ctx context.Context, path string, params *GetModulePa
 			q["version"] = []string{params.Version}
 		}
 
-		if params.Licenses {
-			q["licenses"] = []string{strconv.FormatBool(params.Licenses)}
+		if params.Licenses != nil {
+			q["licenses"] = []string{strconv.FormatBool(*params.Licenses)}
 		}
 
-		if params.Readme {
-			q["readme"] = []string{strconv.FormatBool(params.Readme)}
+		if params.Readme != nil {
+			q["readme"] = []string{strconv.FormatBool(*params.Readme)}
 		}
 
 		u.RawQuery = q.Encode()
@@ -254,20 +254,20 @@ func (c *Client) GetPackage(ctx context.Context, path string, params *GetPackage
 			q["doc"] = []string{params.Doc}
 		}
 
-		if params.Examples {
-			q["examples"] = []string{strconv.FormatBool(params.Examples)}
+		if params.Examples != nil {
+			q["examples"] = []string{strconv.FormatBool(*params.Examples)}
 		}
 
-		if params.Imports {
-			q["imports"] = []string{strconv.FormatBool(params.Imports)}
+		if params.Imports != nil {
+			q["imports"] = []string{strconv.FormatBool(*params.Imports)}
 		}
 
-		if params.Licenses {
-			q["licenses"] = []string{strconv.FormatBool(params.Licenses)}
+		if params.Licenses != nil {
+			q["licenses"] = []string{strconv.FormatBool(*params.Licenses)}
 		}
 
-		if params.ImportedByCounts {
-			q["imported-by-counts"] = []string{strconv.FormatBool(params.ImportedByCounts)}
+		if params.ImportedByCounts != nil {
+			q["imported-by-counts"] = []string{strconv.FormatBool(*params.ImportedByCounts)}
 		}
 
 		u.RawQuery = q.Encode()
@@ -335,8 +335,8 @@ func (c *Client) GetPackages(ctx context.Context, path string, params *GetPackag
 			q["version"] = []string{params.Version}
 		}
 
-		if params.Limit != 0 {
-			q["limit"] = []string{strconv.Itoa(params.Limit)}
+		if params.Limit != nil {
+			q["limit"] = []string{strconv.Itoa(*params.Limit)}
 		}
 
 		if params.Token != "" {
@@ -415,8 +415,8 @@ func (c *Client) GetSearch(ctx context.Context, params *GetSearchParams) (*Pagin
 			q["symbol"] = []string{params.Symbol}
 		}
 
-		if params.Limit != 0 {
-			q["limit"] = []string{strconv.Itoa(params.Limit)}
+		if params.Limit != nil {
+			q["limit"] = []string{strconv.Itoa(*params.Limit)}
 		}
 
 		if params.Token != "" {
@@ -504,8 +504,8 @@ func (c *Client) GetSymbols(ctx context.Context, path string, params *GetSymbols
 			q["goarch"] = []string{params.Goarch}
 		}
 
-		if params.Limit != 0 {
-			q["limit"] = []string{strconv.Itoa(params.Limit)}
+		if params.Limit != nil {
+			q["limit"] = []string{strconv.Itoa(*params.Limit)}
 		}
 
 		if params.Token != "" {
@@ -580,8 +580,8 @@ func (c *Client) GetVersions(ctx context.Context, path string, params *GetVersio
 	if params != nil {
 		q := make(url.Values, 4)
 
-		if params.Limit != 0 {
-			q["limit"] = []string{strconv.Itoa(params.Limit)}
+		if params.Limit != nil {
+			q["limit"] = []string{strconv.Itoa(*params.Limit)}
 		}
 
 		if params.Token != "" {
@@ -592,8 +592,8 @@ func (c *Client) GetVersions(ctx context.Context, path string, params *GetVersio
 			q["filter"] = []string{params.Filter}
 		}
 
-		if params.Pseudo {
-			q["pseudo"] = []string{strconv.FormatBool(params.Pseudo)}
+		if params.Pseudo != nil {
+			q["pseudo"] = []string{strconv.FormatBool(*params.Pseudo)}
 		}
 
 		u.RawQuery = q.Encode()
@@ -665,8 +665,8 @@ func (c *Client) GetVulns(ctx context.Context, path string, params *GetVulnsPara
 			q["version"] = []string{params.Version}
 		}
 
-		if params.Limit != 0 {
-			q["limit"] = []string{strconv.Itoa(params.Limit)}
+		if params.Limit != nil {
+			q["limit"] = []string{strconv.Itoa(*params.Limit)}
 		}
 
 		if params.Token != "" {
