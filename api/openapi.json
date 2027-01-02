@@ -1,5 +1,5 @@
 {
-  "openapi": "3.0.3",
+  "openapi": "3.1.0",
   "info": {
     "title": "Go Pkgsite API",
     "description": "API for accessing information about Go packages and modules on pkg.go.dev.",
